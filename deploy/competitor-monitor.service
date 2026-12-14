@@ -1,0 +1,22 @@
+[Unit]
+Description=Competitor Monitor - 七麦数据竞品监控控制台
+Documentation=file:///opt/competitor-monitor/README.md
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/competitor-monitor
+ExecStart=/usr/bin/node /opt/competitor-monitor/server.js
+
+Environment=CM_HOST=0.0.0.0
+Environment=CM_PORT=6081
+Environment=CM_PUBLIC_URL=https://example.com/cm/
+Environment=CM_ACCESS_TOKEN=REPLACE_WITH_EXISTING_TOKEN
+Environment=CM_NO_OPEN=1
+
+Restart=always
+RestartSec=3
+User=app
+
+[Install]
+WantedBy=multi-user.target

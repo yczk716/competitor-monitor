@@ -1,0 +1,20 @@
+[Unit]
+Description=Competitor Monitor - daily Qimai collect trigger (once a day)
+Documentation=file:///opt/competitor-monitor/README.md
+Requires=competitor-monitor.service
+After=competitor-monitor.service network.target
+
+[Service]
+Type=oneshot
+User=app
+
+ExecStart=/usr/bin/curl -fsS --max-time 60 \
+  --retry 10 --retry-delay 600 --retry-all-errors \
+  -X POST -H "x-cm-token: REPLACE_WITH_EXISTING_TOKEN" \
+  -H "Content-Type: application/json" -d '{"mode":"slice"}' \
+  http://127.0.0.1:6081/api/qimai/collect
+
+TimeoutStartSec=7200
+
+[Install]
+WantedBy=multi-user.target

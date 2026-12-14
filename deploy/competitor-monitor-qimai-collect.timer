@@ -1,0 +1,14 @@
+[Unit]
+Description=Competitor Monitor - run Qimai slice collect 3 times daily (03:15, 10:30, 16:30)
+Documentation=file:///opt/competitor-monitor/README.md
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+OnCalendar=*-*-* 10:30:00
+OnCalendar=*-*-* 16:30:00
+Persistent=true
+RandomizedDelaySec=60
+Unit=competitor-monitor-qimai-collect.service
+
+[Install]
+WantedBy=timers.target

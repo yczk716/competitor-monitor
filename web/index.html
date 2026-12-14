@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>(function(){var m=location.pathname.match(/^(\/[a-z0-9_-]+)\//i);if(m){var b=document.createElement("base");b.href=m[1]+"/";document.head.appendChild(b);}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>竞品监控平台 · 七麦数据</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg class="ic-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v16M7 20l-4-4M17 20V4M17 4l4 4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4M4 4v4h4M4 13a8 8 0 0 0 14.6 4M20 20v-4h-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <span class="brand-name">竞品监控平台</span>
+    <span class="src-badge">七麦数据</span>
+    <span class="from-joe">From Joe</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="meta" id="topMeta">加载中…</div>
+  <span class="ro-badge" id="topRO" title="访客模式：只能查看数据"><svg class="ic"><use href="#i-eye"/></svg>只读</span>
+  <button class="login-chip checking" id="topLogin" type="button" title="七麦账号池" aria-haspopup="dialog">
+    <span class="ldot"></span><span id="topLoginTxt">七麦账号 …</span>
+  </button>
+  <button class="btn sm" id="topAdd" type="button" title="添加监控主体" aria-label="添加监控主体"><svg class="ic"><use href="#i-plus"/></svg><span class="btn-txt">添加主体</span></button>
+  <button class="btn sm danger" id="topStop" type="button" title="暂停当前七麦采集" aria-label="暂停采集" hidden><svg class="ic"><use href="#i-x"/></svg><span class="btn-txt">暂停采集</span></button>
+  <button class="btn sm primary" id="topCollect" type="button" title="七麦数据采集" aria-label="七麦数据采集"><svg class="ic"><use href="#i-refresh"/></svg><span class="btn-txt">立即采集</span></button>
+</header>
+
+<div class="sharebar" id="shareBar" hidden>
+  <span class="tag">局域网共享</span>
+  <code id="shareUrl"></code>
+  <button class="btn sm" id="shareCopy" type="button">复制只读地址</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav class="nav-strip" aria-label="主导航">
+      <div class="nav-group">数据</div>
+      <button class="nav-item active" type="button" data-tab="overview"><svg class="ic"><use href="#i-grid"/></svg>总览</button>
+      <button class="nav-item" type="button" data-tab="apps"><svg class="ic"><use href="#i-list"/></svg>主体明细</button>
+      <button class="nav-item" type="button" data-tab="projects"><svg class="ic"><use href="#i-chart"/></svg>项目对比<span class="cnt" id="navProj"></span></button>
+      <div class="nav-group">监控</div>
+      <button class="nav-item" type="button" data-tab="changes"><svg class="ic"><use href="#i-swap"/></svg>变更中心<span class="cnt" id="navChanges"></span></button>
+      <button class="nav-item" type="button" data-tab="watch"><svg class="ic"><use href="#i-eye"/></svg>监控清单<span class="cnt" id="navWatch"></span></button>
+      <button class="nav-item" type="button" data-tab="collect"><svg class="ic"><use href="#i-spin"/></svg>采集中心<span class="cnt" id="navCollect"></span></button>
+      <button class="nav-item" type="button" data-tab="report"><svg class="ic"><use href="#i-doc"/></svg>变更报告</button>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="page active" id="page-overview"><div class="skeleton">加载中…</div></div>
+    <div class="page" id="page-apps"></div>
+    <div class="page" id="page-projects"></div>
+    <div class="page" id="page-changes"></div>
+    <div class="page" id="page-watch"></div>
+    <div class="page" id="page-collect"></div>
+    <div class="page" id="page-report"></div>
+  </main>
+</div>
+
+<div class="gate" id="gate" hidden>
+  <form class="gate-box" id="gateForm">
+    <h2>竞品监控平台</h2>
+    <label class="gate-sub" for="gateInput">请输入访问口令</label>
+    <input type="password" id="gateInput" placeholder="访问口令" autocomplete="current-password">
+    <button class="btn primary" type="submit">进入</button>
+    <p class="gate-tip" id="gateTip"></p>
+  </form>
+</div>
+
+<div class="modal" id="qimaiCollectModal" role="dialog" aria-modal="true" aria-labelledby="qmCollectTitle" hidden>
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h3 id="qmCollectTitle">七麦数据采集</h3>
+      <button class="icon-btn" type="button" data-close aria-label="关闭" title="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="qm-collect-acct" id="qmCollectAcctBar">
+      <span id="qmCollectAcctTxt">当前使用：加载中…</span>
+      <button class="btn sm" type="button" id="qmCollectSwitchAcct">切换账号</button>
+    </div>
+    <div class="qm-ip-warn" id="qmCollectIpWarn" hidden></div>
+    <div class="collect-opts">
+      <button class="copt resume" id="qmOptResume" type="button" hidden>
+        <span class="copt-t"><svg class="ic"><use href="#i-play"/></svg>继续七麦采集<b id="qmOptResumeN"></b></span>
+        <span class="copt-d" id="qmOptResumeD">接着今日未完成进度，跳过已采主体</span>
+      </button>
+      <button class="copt" id="qmOptProjects" type="button">
+        <span class="copt-t"><svg class="ic"><use href="#i-chart"/></svg>项目对比应用快采<b>约 10 秒</b></span>
+        <span class="copt-d">快速刷新「项目对比」关注包名的在架状态、版本与近 7 日分渠道下载量</span>
+      </button>
+      <button class="copt" id="qmOptSlice" type="button">
+        <span class="copt-t"><svg class="ic"><use href="#i-refresh"/></svg>全量轮转采集<b id="qmOptSliceN">每批 50 家</b></span>
+        <span class="copt-d" id="qmOptSliceD">按配置节奏礼貌限速更新监控清单（仅采在架包名，降低七麦风控风险）</span>
+      </button>
+      <div class="qm-dev-box">
+        <label for="qmDevInput">指定主体采集（逗号或换行分隔名称）</label>
+        <div class="qm-dev-row">
+          <input class="inp" id="qmDevInput" type="text" placeholder="例如：示例科技有限公司">
+          <button class="btn sm primary" id="qmOptDevs" type="button">采指定主体</button>
+        </div>
+      </div>
+    </div>
+    <div class="qm-task-bar">
+      <span id="qmTaskState"></span>
+      <button class="btn sm danger" id="qmStopBtn" type="button" hidden>暂停采集</button>
+    </div>
+    <div class="log task-log" id="qmCollectLog" aria-live="polite" hidden>等待任务…</div>
+  </div>
+</div>
+
+<div class="lb" id="icoBox" hidden>
+  <div class="lb-box">
+    <div class="lb-title" id="icoBoxTitle">图标预览</div>
+    <div class="lb-imgs" id="icoBoxImgs"></div>
+    <div class="lb-tip">点空白处或按 Esc 关闭</div>
+  </div>
+</div>
+
+<div class="modal" id="qimaiAcctModal" role="dialog" aria-modal="true" aria-labelledby="qmAcctTitle" hidden>
+  <div class="modal-box wide">
+    <div class="modal-hd">
+      <h3 id="qmAcctTitle">七麦账号池 <span class="acct-sum" id="qmAcctSum"></span></h3>
+      <button class="icon-btn" type="button" id="qmAcctClose" data-close aria-label="关闭" title="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="qm-ip-warn" id="qmIpWarn" hidden>
+      <span id="qmIpWarnTxt"></span>
+      <button class="btn sm" type="button" id="qmClearIpCd">清除冷却</button>
+    </div>
+    <form class="quota-row qm-settings-form" id="qmSettingsForm">
+      <label>请求间隔 (ms)<input type="number" id="qmGapMs" min="300" max="10000" step="100" inputmode="numeric"></label>
+      <label>每批轮转家数<input type="number" id="qmSliceSize" min="1" max="200" step="1" inputmode="numeric"></label>
+      <label class="qm-proxy-fld">七麦专用代理 (可选)<input type="text" id="qmProxyUrl" placeholder="http://user:pass@host:port，留空直连" autocomplete="off"></label>
+      <button class="btn sm" type="submit" id="qmSettingsSave">保存配置</button>
+    </form>
+    <div id="qmAcctList" class="acct-list"><div class="acct-empty">加载中…</div></div>
+    <form class="qm-acct-form" id="qmAcctAddForm">
+      <div class="qm-acct-form-row">
+        <input class="inp" id="qmAcctLabel" placeholder="新七麦账号备注（如：主号 / 小号2）" maxlength="24" aria-label="新七麦账号备注">
+        <button class="btn sm primary" type="submit" id="qmAcctAdd"><svg class="ic"><use href="#i-plus"/></svg>添加并登录</button>
+      </div>
+      <div class="qm-acct-form-row">
+        <input class="inp" id="qmAcctUser" required placeholder="七麦手机号 / 邮箱（账密登录）" autocomplete="off" aria-label="七麦账号">
+        <input class="inp" id="qmAcctPass" type="password" required placeholder="七麦密码" autocomplete="new-password" aria-label="七麦密码">
+      </div>
+      <label class="chk" style="margin:6px 0">
+        <input id="qmAcctSaveCred" type="checkbox" checked>
+        <span>加密托管账密（AES-256-GCM，后续自动登录/保活）</span>
+      </label>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="qmPwdModal" role="dialog" aria-modal="true" aria-labelledby="qmPwdTitle" hidden>
+  <div class="modal-box narrow">
+    <div class="modal-hd">
+      <h3 id="qmPwdTitle">七麦账号密码登录</h3>
+      <button class="icon-btn" type="button" data-close aria-label="关闭" title="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <form class="pwd-form" id="qmPwdForm" autocomplete="off">
+      <p class="pwd-acct">登录到七麦账号池：<b id="qmPwdAcct"></b></p>
+      <label class="fld">
+        <span>七麦账号（手机号 / 邮箱）</span>
+        <input id="qmPwdUser" name="username" type="text" autocomplete="username" required placeholder="199xxxxxxxx">
+      </label>
+      <label class="fld">
+        <span>密码</span>
+        <input id="qmPwdPass" name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+      </label>
+      <label class="chk">
+        <input id="qmPwdSave" type="checkbox" checked>
+        <span>加密托管账密（AES-256-GCM 存服务端，失效/保活自动重登）</span>
+      </label>
+      <p class="pwd-hint">勾选托管后会在服务端以 AES-256-GCM 加密保存，配合定时保活自动刷新登录态，避免采集中断。</p>
+      <div class="pwd-ops">
+        <button class="btn" type="button" data-close>取消</button>
+        <button class="btn primary" type="submit" id="qmPwdSubmit">登录</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmBody" hidden>
+  <div class="modal-box narrow">
+    <h3 id="confirmTitle"></h3>
+    <p class="confirm-body" id="confirmBody"></p>
+    <div class="confirm-ops">
+      <button class="btn" type="button" id="confirmNo" data-close>取消</button>
+      <button class="btn primary" type="button" id="confirmYes">确定</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="md5.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

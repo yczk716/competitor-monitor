@@ -1,0 +1,15 @@
+{
+  "developers": [
+    {
+      "name": "示例科技有限公司",
+      "developer_id": "00000000000000000000000000000000",
+      "note": "示例监控主体，请复制为 watchlist-qimai.json 后修改",
+      "seed_app_ids": [
+        "1000001"
+      ],
+      "seed_bundles": [
+        "com.example.demo"
+      ]
+    }
+  ]
+}

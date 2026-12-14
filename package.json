@@ -1,0 +1,19 @@
+{
+  "name": "competitor-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "七麦数据竞品监控平台 —— 采集 / 变更追踪 / 项目对比 / 定时任务",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test scripts/test-diffdesc.js scripts/test-qimai.js",
+    "collect": "node scripts/07-qimai-collect.js",
+    "report": "node scripts/05-report.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
